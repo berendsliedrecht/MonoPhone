@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.monoapps.monophone.R
 import com.monoapps.monophone.ui.calmClickable
+import com.monoapps.monophone.ui.systemTypography
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.text.TextMMD
 import kotlinx.coroutines.Dispatchers
@@ -66,7 +67,7 @@ class InCallActivity : ComponentActivity() {
         setTurnScreenOn(true)
         // Fresh launches only; a replayed intent must not answer a later call.
         if (savedInstanceState == null) maybeAnswer(intent)
-        setContent { ThemeMMD { InCallScreen(onFinished = { finish() }) } }
+        setContent { ThemeMMD(typography = systemTypography) { InCallScreen(onFinished = { finish() }) } }
     }
 
     override fun onNewIntent(intent: Intent) {

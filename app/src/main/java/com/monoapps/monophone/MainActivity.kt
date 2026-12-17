@@ -49,6 +49,7 @@ import com.monoapps.monophone.ui.VoicemailNumberSheet
 import com.monoapps.monophone.ui.canCallDirectly
 import com.monoapps.monophone.ui.placeCall
 import com.monoapps.monophone.ui.placeVoicemailCall
+import com.monoapps.monophone.ui.systemTypography
 import com.monoapps.monophone.ui.systemVoicemailNumber
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.nav_bar.NavigationBarItemMMD
@@ -74,7 +75,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Only on a fresh launch; a recreation must keep the restored tab.
         if (savedInstanceState == null) handleIntent(intent)
-        setContent { ThemeMMD { App(nav) } }
+        setContent { ThemeMMD(typography = systemTypography) { App(nav) } }
     }
 
     override fun onNewIntent(intent: Intent) {
